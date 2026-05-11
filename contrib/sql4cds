@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Launcher for sql4cds-cli. Rolls forward to whichever .NET runtime is installed,
+# since the publish targets net9.0 but the bundled assemblies were built for net8.0.
+exec env DOTNET_ROLL_FORWARD=Major \
+    dotnet "$HOME/.local/share/sql4cds-cli/sql4cds.dll" "$@"
