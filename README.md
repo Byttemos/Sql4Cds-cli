@@ -83,6 +83,7 @@ idempotent — re-run it whenever Mark cuts a release to upgrade.
 
 Set your Dataverse environment URL once and forget about it, 
 or integrate it into the envvar management convetion of your choice:
+<br>
 _Note: I have considered implementing multiple environment management in the future._
 _For now the envvar needs to be set manually, but can still be changed if needed._
 ```bash
