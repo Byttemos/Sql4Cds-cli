@@ -3,7 +3,7 @@
 A small Linux CLI for running SQL against Microsoft Dataverse, plus a thin
 Neovim bridge that drives [Mark Carrington's SQL 4 CDS language
 server](https://github.com/MarkMpn/Sql4Cds). Pipe-friendly output, device-code
-auth, no IDE required.
+auth, no IDE required. It doesn't do much, but _boy_ is it helpful!
 
 ```bash
 sql4cds 'SELECT TOP 5 firstname, lastname FROM contact'
@@ -13,6 +13,8 @@ sql4cds --tsv 'SELECT name, statecode FROM account' | awk -F'\t' '$2 == "0"'
 
 ## Why this exists
 
+What do you do when data exploration of Microslop's hyperabstracted database is gatekept?
+_You stick it to the man, and find a way around it!_
 [SQL 4 CDS](https://markcarrington.dev/sql-4-cds/) is the canonical way to
 query and modify Dataverse with real SQL syntax — Mark's engine translates
 T-SQL into FetchXML and Dataverse API calls, so DML stays safe and supported.
@@ -21,8 +23,7 @@ Azure Data Studio extension. ADS was retired by Microsoft in February 2026,
 and the SSMS / XrmToolBox plugins are Windows-only — leaving Linux users
 without a first-class option even though the underlying engine is plain .NET.
 
-This repo fills that gap with two pieces that are intentionally small and
-boring:
+This repo fills that gap, with two pieces that are intentionally small and boring:
 
 - **A CLI** (`sql4cds`) for the terminal: query, get TSV/JSON/pretty output,
   pipe to whatever shell tooling you like.
@@ -32,7 +33,11 @@ boring:
   `:Sql4CdsRun` command that pipes buffers through the CLI.
 
 The hard work lives in `MarkMpn.Sql4Cds.Engine` and
-`MarkMpn.Sql4Cds.LanguageServer`. Credit and ❤️ to Mark.
+`MarkMpn.Sql4Cds.LanguageServer`. Credit and ❤️ to Mark, for his dedication
+to maintaining the arguably most useful tool in my career so far.
+I sincerely hope that this may help any .NET developer looking to 
+make the switch to Team Penguin!
+
 
 ## Install
 
@@ -75,8 +80,10 @@ idempotent — re-run it whenever Mark cuts a release to upgrade.
 
 ## Configure
 
-Set your Dataverse environment URL once and forget about it:
-
+Set your Dataverse environment URL once and forget about it, 
+or integrate it into the envvar management convetion of your choice:
+_Note: I have considered implementing multiple environment management in the future._
+_For now the envvar needs to be set manually, but can still be changed if needed._
 ```bash
 export SQL4CDS_URL=https://yourorg.crm4.dynamics.com
 ```
