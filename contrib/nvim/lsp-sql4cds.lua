@@ -17,5 +17,18 @@ return {
       if not result or not result.uri then return end
       return vim.lsp.handlers['textDocument/publishDiagnostics'](err, result, ctx, config)
     end,
+    -- Async result of `connection/connect`. The server returns `true` to the request
+    -- immediately and pushes the actual outcome here.
+    ['connection/complete'] = function(_, result)
+      if not result then return end
+      if result.errorMessage and result.errorMessage ~= '' then
+        vim.notify('sql4cds connection failed: ' .. result.errorMessage, vim.log.levels.ERROR)
+      else
+        local host = (result.serverInfo and result.serverInfo.machineName)
+          or (result.connectionSummary and result.connectionSummary.serverName)
+          or 'Dataverse'
+        vim.notify('sql4cds connected to ' .. host, vim.log.levels.INFO)
+      end
+    end,
   },
 }
