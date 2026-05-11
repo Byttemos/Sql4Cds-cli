@@ -14,7 +14,8 @@ sql4cds --tsv 'SELECT name, statecode FROM account' | awk -F'\t' '$2 == "0"'
 ## Why this exists
 
 What do you do when data exploration of Microslop's hyperabstracted database is gatekept?
-_You stick it to the man, and find a way around it!_
+_You stick it to the man, and find a way around it!_ <br>
+
 [SQL 4 CDS](https://markcarrington.dev/sql-4-cds/) is the canonical way to
 query and modify Dataverse with real SQL syntax — Mark's engine translates
 T-SQL into FetchXML and Dataverse API calls, so DML stays safe and supported.
